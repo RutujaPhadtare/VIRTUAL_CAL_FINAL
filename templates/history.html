@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .history-item {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid #007bff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .prompt {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>History of Solved Problems</h1>
+    {% if history %}
+        {% for item in history %}
+            <div class="history-item">
+                <div class="prompt">{{ item.prompt }}</div>
+                <div class="result">{{ item.result }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No history yet.</p>
+    {% endif %}
+</body>
+</html>

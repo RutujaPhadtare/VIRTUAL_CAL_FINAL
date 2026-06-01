@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problem Solver</title>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; }
+        img { width: 60%; border: 2px solid black; }
+        button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Math Problem Solver using Hand Tracking ✨</h1>
+    <img src="{{ url_for('video_feed') }}" id="video">
+    <button onclick="solveProblem()">Solve Equation</button>
+    <h2>Answer: <span id="output"></span></h2>
+    
+    <script>
+        async function solveProblem() {
+            const response = await fetch("/solve", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ fingers: [1, 1, 1, 1, 0] })
+            });
+            const data = await response.json();
+            document.getElementById("output").innerText = data.result;
+        }
+    </script>
+
+    <a href="/history">View History</a>
+
+</body>
+</html>
